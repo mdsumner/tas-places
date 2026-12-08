@@ -1,0 +1,16 @@
+---
+title: "Grid land"
+listing:
+  id: reports
+  contents: "*.qmd"
+  type: default
+  sort: "title"
+  fields: [title, description, categories]
+---
+
+Mapping stories about land next to the electricity grid: what open data shows about the parcels around a substation or line when a large new load, such as a data centre, is reported to be looking for a site.
+
+They are built only from theLIST open data. Open data shows parcels, zones, tenure classes and when the cadastre was edited. It does not show who owns land, what it sold for, or whether anyone holds an option over it; those need a title search.
+
+:::{#reports}
+:::
