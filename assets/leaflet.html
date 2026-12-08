@@ -14,14 +14,18 @@ function tasPlacesMap(id, outlines, points) {
   var map = L.map(id, { layers: [streets], scrollWheelZoom: false });
   L.control.layers({ 'Streets': streets, 'Imagery': imagery }).addTo(map);
   var layer = L.geoJSON(outlines, {
+    pointToLayer: function (f, ll) {
+      return L.circleMarker(ll, { radius: 6, color: '#6c3483', weight: 2, fillColor: '#af7ac5', fillOpacity: 0.9 });
+    },
     style: function (f) {
+      if (f.properties.kind === 'line') { return { color: '#c0392b', weight: 2.5, dashArray: '6 4' }; }
       return f.properties.focus
         ? { color: '#d35400', weight: 2.5, fillColor: '#f39c12', fillOpacity: 0.25 }
         : { color: '#1f618d', weight: 1.5, fillColor: '#5dade2', fillOpacity: 0.12 };
     },
     onEachFeature: function (f, l) {
       var p = f.properties, name = p.display_name;
-      l.bindPopup(p.page ? '<a href="' + p.page + '">' + name + '</a>' : name + ' (PID ' + p.PID + ')');
+      l.bindPopup(p.page ? '<a href="' + p.page + '">' + name + '</a>' : (p.PID ? name + ' (PID ' + p.PID + ')' : name));
     }
   }).addTo(map);
   if (points) {
