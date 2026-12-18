@@ -1,0 +1,63 @@
+---
+title: "Data centre sites: what theLIST shows"
+description: "The data centre sites named in the Tasmanian institutions data centres page, matched to theLIST properties: St Leonards, Wesley Vale, Burnie and the Bell Bay smelter, with Long Reach and Nook."
+date: 2026-12-18
+categories: [Launceston, Latrobe, Burnie, George Town, grid, data centres]
+---
+
+A register of the places behind [The load arrives before the rules](https://mdsumner.github.io/tasmanian-institutions/themes/data-centres.html), the data centres page of the Tasmanian institutions corpus. That page follows the proposals, the power and the rules. This page asks a narrower question of each proposal: which piece of land is it, and what does open data say about that land?
+
+Each row is matched to a theLIST property where a published source gives a street address. Where the address comes only from a commercial directory, or the match rests on an inference, the row says so. As everywhere on this site, there is no ownership here: open data has none, and who holds or leases each site is a matter for a title search.
+
+## The sites
+
+```{=html}
+<div id="dc-map" class="place-map tall"></div>
+<script>
+window.addEventListener('load', function () { tasPlacesMap('dc-map', {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"PID":3181732,"display_name":"St Leonards (Firmus, under construction)","page":"../places/23-killafaddy-road-st-leonards-3181732.html","kind":"site"},"geometry":{"type":"Point","coordinates":[147.17605,-41.44118]}},{"type":"Feature","properties":{"PID":2936339,"display_name":"Long Reach, Bell Bay (Firmus, approved, under appeal)","page":"long-reach-pulp-mill.html","kind":"site"},"geometry":{"type":"Point","coordinates":[146.93077,-41.1517]}},{"type":"Feature","properties":{"PID":6524040,"display_name":"Wesley Vale (Firmus, proposed)","page":"../places/226-mill-road-wesley-vale-6524040.html","kind":"site"},"geometry":{"type":"Point","coordinates":[146.45163,-41.17895]}},{"type":"Feature","properties":{"PID":3337565,"display_name":"Burnie (Viridis, approved)","page":"../places/39-41-alexander-street-burnie-3337565.html","kind":"site"},"geometry":{"type":"Point","coordinates":[145.90392,-41.05281]}},{"type":"Feature","properties":{"PID":9874175,"display_name":"Nook, Sheffield substation (reported proposal, site not public)","page":"nook-sheffield-substation.html","kind":"site"},"geometry":{"type":"Point","coordinates":[146.3072,-41.33594]}},{"type":"Feature","properties":{"PID":9127413,"display_name":"Liberty Bell Bay smelter (confidential proposals, site not public)","page":"../places/temco-bell-bay-9127413.html","kind":"site"},"geometry":{"type":"Point","coordinates":[146.85201,-41.12983]}}]}); });
+</script>
+```
+
+| Site | Proposal (from published sources) | theLIST property | Area and zone | Match |
+|---|---|---|---|---|
+| St Leonards, Launceston | Firmus, 104 MW, under construction | [23 Killafaddy Road](../places/23-killafaddy-road-st-leonards-3181732.qmd), PID 3181732, title 163686/1 | 5.1 ha, Light Industrial | Address from industry directories; area agrees with the "five hectares" they report |
+| Long Reach, Bell Bay | Firmus, 288 MW, approved by George Town Council and appealed | [Long Reach story](long-reach-pulp-mill.qmd), title 152001/1 | 590 ha, General Industrial | Inference, set out in that story |
+| Wesley Vale, Latrobe | Firmus, 26 MW rising to 52 MW, referred as a major project | [226 Mill Road](../places/226-mill-road-wesley-vale-6524040.qmd), PID 6524040, titles 187534/1 and 187534/3 | 56.3 ha, General Industrial | Address from the application as reported |
+| Burnie | Viridis, 1 MW, approved April 2026 | [39-41 Alexander Street](../places/39-41-alexander-street-burnie-3337565.qmd), PID 3337565, title 163028/2 | 0.27 ha, Central Business | Address from an industry directory only |
+| Nook, near Sheffield | Reported 200 to 300 MW proposal, feasibility stage | [Nook story](nook-sheffield-substation.qmd) | Site not public | No site to match; the story maps the land around the substation |
+| Liberty Bell Bay | One or two confidential proposals of 50 MW, concept stage | [TEMCO, Bell Bay](../places/temco-bell-bay-9127413.qmd), PID 9127413, titles 177661/1 and 235328/1 | 99.2 ha, General Industrial | The smelter property, by its name; where on it is not public |
+
+The other confidential proposals on that page have no stated site, so there is nothing to match. The Bernacchi-1 cable and Bell Bay Aluminium are on that page but are not data centre sites and are not included here.
+
+## St Leonards: 23 Killafaddy Road
+
+- **The lot.** One freehold title, 163686/1, of 5.09 ha, all zoned Light Industrial. theLIST last re-drew it on 14 April 2025. It has no property name and no heritage entry.
+- **Buildings.** theLIST's building footprints (which can lag construction) show 22 buildings: industrial buildings, the largest about 7,100 m2, and seven houses. They describe the lot before the data centre.
+- **Electricity.** The first Firmus project is an upgrade of "its existing St Leonards connection from 20 MVA to 104 MVA" (Treasury minute, RTI 25-26-023). The nearest substation named in theLIST address points is at Norwood, about 2.2 km away.
+- **Neighbours.** The name Killafaddy is in the gazetteer as an unbounded locality (gazetted 1979). Next door at 21 Killafaddy Road is a property theLIST names [Killafaddy Abattoirs](../places/killafaddy-abattoirs-3215613.qmd). The other lot on the same plan, title 163686/2 at [66-92 St Leonards Road](../places/66-92-st-leonards-road-st-leonards-3181740.qmd), is 12.95 ha and zoned Rural; it matches the 13 ha reported for the **Killafaddy saleyards**, opened in 1925 and run by Launceston City Council (an inference from the area and the shared plan). The North Esk River is about 200 m from the lot.
+
+## Wesley Vale: 174 and 226 Mill Road
+
+- **One property, two titles.** theLIST has both street numbers on PID 6524040: 174 Mill Road sits on title 187534/1 (2.75 ha) and 226 Mill Road on title 187534/3 (53.6 ha). Both were last re-drawn on 1 December 2024. The application is reported to cover "about 3 ha"; that it is the 2.75 ha lot is an inference.
+- **Zone.** 55.6 ha General Industrial and 0.8 ha Agriculture.
+- **Buildings.** 23 footprints, the largest about 20,300 m2: the former pulp and paper mill, which ran from 1969 to 2010.
+- **Electricity.** The [Wesley Vale substation](../places/wesley-vale-substation-6524059.qmd) at 248 Mill Road (theLIST name WESLEY VALE TRANSEND SUB STN, 1.06 ha, Utilities zone) is 37 m from the property boundary. Firmus says it is paying for upgrades there for the second 26 MW.
+
+## Burnie: 39-41 Alexander Street
+
+One title of 0.27 ha in the Central Business zone with a single building footprint of about 7,700 m2 (footprints are per building, so this one may run across neighbouring lots). The published reports say only "Burnie CBD" and a repurposed commercial building; the street address is from a commercial directory and should be checked against the council permit before it is relied on.
+
+## Liberty Bell Bay: the TEMCO property
+
+669 Temco Road, Bell Bay: two titles, 99.2 ha, General Industrial, 52 building footprints including the Bell Bay Fire Station. The smelter is reported to have closed on 16 July 2026. Nothing public says where on this land, or whether on this land at all, the 50 MW proposals would go.
+
+## Where open data stops
+
+1. Who owns or leases any of these sites, and on what terms.
+2. Whether the St Leonards data centre takes all of title 163686/1, and where the 2019 Firmus operation was (the sources say only Launceston and St Leonards).
+3. The Burnie address, which needs the planning permit.
+4. Which part of the Wesley Vale and Bell Bay smelter properties the proposals would use.
+
+## Data and method
+
+Addresses were matched with `scripts/resolve.py` against `list_address_points`; titles and areas are from `list_parcels`, zones from `tasmanian_planning_scheme_zones`, buildings from `list_2d_building_polys`, all from the thelist-opendata mirror (theLIST open data, (c) State of Tasmania, CC BY 3.0 AU). Sourced statements about each place are in `data/claims.csv` and shown on the place pages.

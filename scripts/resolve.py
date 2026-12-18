@@ -48,7 +48,15 @@ def main():
     raw = sys.argv[1].strip()[:200]
     mirror = sys.argv[2] if len(sys.argv) > 2 else tempfile.mkdtemp()
     q = re.sub(r"[^A-Z0-9' ]+", " ", raw.upper()).strip()
-    toks = [TYPES.get(t, t) for t in q.split()]
+    q = re.sub(r"\s+(TAS|TASMANIA)?\s*7\d{3}$", "", q)  # drop a trailing state and postcode
+    q = re.sub(r"\s+", " ", q).strip()
+    # Expand street-type abbreviations only up to the first street-type word, so that
+    # the "ST" of a locality such as St Leonards or St Helens is left alone.
+    toks, seen_type = [], False
+    for t in q.split():
+        if not seen_type and toks and (t in TYPES or t in TYPE_WORDS):
+            t, seen_type = TYPES.get(t, t), True
+        toks.append(t)
     L = load(mirror)
     a, h, g = L["list_address_points"], L["list_heritage_register"], L["list_nomenclature_csv"]
     queue = pd.read_parquet("data/place_queue.parquet")[["PID", "area_ha", "titles", "km_from_hobart", "rank"]]
@@ -95,6 +103,19 @@ def main():
                 out.append("Several address points at one address usually means strata units.\n")
         else:
             out.append("### Street addresses\n\nNone found. Check the street name and number.\n")
+        # The same street name elsewhere, with the numbers theLIST holds, in case the
+        # number asked for is not an address point (a unit, a new lot, or a typo).
+        same = a[a.STREET.fillna("").str.upper() == " ".join(street)]
+        want_type = toks[ti] if ti else ""
+        if len(same) and (not len(sm) or (want_type and want_type not in set(sm.ST_TYPE.fillna("").str.upper()))):
+            rng = same.groupby(["STREET", "ST_TYPE", "LOCALITY"]).agg(
+                address_points=("PID", "size"), lowest=("ST_NO_FROM", "min"), highest=("ST_NO_FROM", "max"),
+                has_number=("ST_NO_FROM", lambda v: "yes" if (v == float(toks[0])).any() else "no")).reset_index()
+            for c in ("lowest", "highest"):
+                rng[c] = rng[c].astype("Int64")
+            out.append("### Streets of that name\n")
+            out.append(table(rng, ["STREET", "ST_TYPE", "LOCALITY", "address_points", "lowest", "highest", "has_number"]))
+            out.append("Where has_number is no, theLIST has no address point with that number on that street.\n")
 
     if not q.isdigit():
         gm = g[g.FEAT_NAME.fillna("").str.upper().str.contains(re.escape(q), regex=True)]
